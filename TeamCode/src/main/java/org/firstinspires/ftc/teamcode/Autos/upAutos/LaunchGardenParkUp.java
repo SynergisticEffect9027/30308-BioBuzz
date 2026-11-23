@@ -21,7 +21,6 @@ import com.pedropathing.ivy.Command;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 
 @Autonomous
-@Disabled
 public class LaunchGardenParkUp extends OpMode {
     //Goes from starting on the higher hive on the red side, forward to shoot, then to the side, and then up to get to parking
     //Will this also work on Blue since they're flipped???
@@ -49,8 +48,8 @@ public class LaunchGardenParkUp extends OpMode {
         return sequential(
                 launchYay,  // untested
                 // Add mechanism commands here.
-                moveAndIntake,
-                follow(follower, parkFromGarden())
+                moveAndIntake
+                //follow(follower, parkFromGarden())
 
         );
     }
@@ -93,18 +92,21 @@ public class LaunchGardenParkUp extends OpMode {
                 }
             })
             .setDone(() -> time.seconds() > 6)
-            .setEnd(endCondition -> top.stopPass())
+            .setEnd(endCondition -> {top.stopServo(); top.stopLaunch(); time.reset();})
             .requiring(top.passMotor);
 
     Command intake = Command.build()
             .setExecute(() -> {
+
                 time.reset();
                 top.startIntake();
+                while (time.seconds() < 6){
+                }
             })
             .setDone(() -> time.seconds() > 6)
             .setEnd(endCondition -> top.stopIntake());
 
-    Command moveAndIntake = parallel(
+    Command moveAndIntake = parallel( //DOES NOT WORK
         intake,
         follow(follower, garden())
     );

@@ -28,9 +28,9 @@ public class LineParkUp extends OpMode {
     ElapsedTime time = new ElapsedTime();
     private final PoseFactory p = PoseFactory.degrees();
     //plug poses into https://live.turtletracer.com/ to visalize path
-    private final Pose startPose = p.of(56.35, 9.05, 0);//two tiles away from red garden. On the line connecting the second and third tile. facing red goal
+    private final Pose startPose = p.of(9.65, 9.05, 0);//two tiles away from red garden. On the line connecting the second and third tile. facing red goal
     private final Pose firstLine = p.of(33, 33, 0);
-    private final Pose park = p.of(10.00, 99, 0);
+    private final Pose park = p.of(80, 70, 0);
 
 
     private Path FirstLine(){return line(startPose, firstLine).constant(0);}
@@ -62,6 +62,14 @@ public class LineParkUp extends OpMode {
     public void loop() {
         follower.update();
         Scheduler.execute();
+        follower.update();
+        Pose robotPose = follower.pose(); // returns a Pose object
+        telemetry.addData("Robot X", robotPose.x());
+        telemetry.addData("Robot Y", robotPose.y());
+        telemetry.addData("Robot Heading", Math.toDegrees(robotPose.heading()));
+        Scheduler.execute();
+//        telemetry.addData("hi", cam.data());
+        telemetry.update();
     }
 
 }
