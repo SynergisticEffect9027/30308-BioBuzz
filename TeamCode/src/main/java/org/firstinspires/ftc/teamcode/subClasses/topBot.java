@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.subClasses;
 
+import static com.pedropathing.ivy.commands.Commands.*;
+
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.behaviors.BlockedBehavior;
 import com.qualcomm.robotcore.hardware.CRServo;
@@ -9,6 +11,11 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.util.ElapsedTime;
+
+import static com.pedropathing.ivy.groups.Groups.loop;
+import static com.pedropathing.ivy.groups.Groups.parallel;
+import static com.pedropathing.ivy.groups.Groups.repeat;
+import static com.pedropathing.ivy.groups.Groups.sequential;
 
 import java.util.Queue;
 
@@ -135,5 +142,45 @@ public class topBot {
     }
     public double getVe(){
         return lancherMotor.getVelocity();
+    }
+
+    public Command pass(double x){
+       return Command.build()
+               .setStart(() -> {
+                  passMotor.setPower(x);
+               })
+               .setDone(() -> true);
+    }
+    public Command intake(double x){
+        return Command.build()
+                .setStart(() -> {
+                    intakeMotor.setPower(x);
+                })
+                .setDone(() -> true);
+    }
+    public Command shooter(double x){
+        return Command.build()
+                .setStart(() -> {
+                    lancherMotor.setVelocity(x);
+                })
+                .setDone(() -> true);
+    }
+    public Command loop(double velocity){
+        return sequential(
+                waitUntil(()-> lancherMotor.getVelocity() > velocity *.9),
+                pass(1),
+                waitUntil(()-> lancherMotor.getVelocity() < velocity * .9),
+                pass(0)
+        );
+    }
+    public static double velocityCalc(int rpm){
+        double ticksPerRev = 28;
+        return rpm * ticksPerRev / 60;
+    }
+    public Command test(int velocity, int amount){
+        return sequential(
+                shooter(topBot.velocityCalc(velocity)),
+                repeat(loop(topBot.velocityCalc(velocity)), amount)
+        );
     }
 }
