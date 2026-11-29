@@ -180,7 +180,13 @@ public class topBot {
     public Command test(int velocity, int amount){
         return sequential(
                 shooter(topBot.velocityCalc(velocity)),
-                repeat(loop(topBot.velocityCalc(velocity)), amount)
+                repeat(loop(topBot.velocityCalc(velocity)), amount),
+                shooter(0)
         );
+    }
+    public void reset(){
+        stopPass();
+        stopLaunch();
+        stopIntake();
     }
 }

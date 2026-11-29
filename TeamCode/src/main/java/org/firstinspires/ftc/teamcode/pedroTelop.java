@@ -8,6 +8,7 @@ import org.firstinspires.ftc.teamcode.subClasses.Webcam;
 import org.firstinspires.ftc.teamcode.subClasses.driveTrain;
 import org.firstinspires.ftc.teamcode.subClasses.topBot;
 
+import static com.pedropathing.ivy.Scheduler.isScheduled;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import com.pedropathing.ivy.Scheduler;
 
@@ -37,16 +38,24 @@ public class pedroTelop extends OpMode {
 
         drive.drive(foward,strafe,rotate);
 
-        if (gamepad2.x){
-            top.test(6000,1).schedule();
+        if(gamepad2.dpad_down){
+            Scheduler.reset();
+            top.reset();
         }
-        if (gamepad2.y){
-            top.test(6000,2).schedule();
-        }if (gamepad2.b){
-            top.test(6000,3).schedule();
-        }if (gamepad2.a){
-            top.test(6000,4).schedule();
+        else {
+            if (gamepad2.x) {
+                top.test(6000, 1).schedule();
+            }
+            if (gamepad2.y) {
+                top.test(6000, 2).schedule();
+            }
+            if (gamepad2.b) {
+                top.test(6000, 3).schedule();
+            }
+            if (gamepad2.a) {
+                top.test(6000, 4).schedule();
+            }
+            Scheduler.execute();
         }
-        Scheduler.execute();
     }
 }
