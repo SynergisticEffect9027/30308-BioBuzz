@@ -55,7 +55,7 @@ public class pedroTelop extends OpMode {
             if (gamepad2.a) {
                 top.test(6000, 4).schedule();
             }
-            Scheduler.execute();
         }
+        Scheduler.execute();
     }
 }
