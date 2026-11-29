@@ -19,6 +19,7 @@ public class pedroTelop extends OpMode {
     driveTrain drive = new driveTrain();
     topBot top = new topBot();
     private ElapsedTime time = new ElapsedTime();
+    int RPM = 6000;
     @Override
     public void init(){
         Scheduler.reset();
@@ -44,16 +45,16 @@ public class pedroTelop extends OpMode {
         }
         else {
             if (gamepad2.x) {
-                top.test(6000, 1).schedule();
+                top.test(RPM, 1).schedule();
             }
             if (gamepad2.y) {
-                top.test(6000, 2).schedule();
+                top.test(RPM, 2).schedule();
             }
             if (gamepad2.b) {
-                top.test(6000, 3).schedule();
+                top.test(RPM, 3).schedule();
             }
             if (gamepad2.a) {
-                top.test(6000, 4).schedule();
+                top.test(RPM, 4).schedule();
             }
         }
         Scheduler.execute();
