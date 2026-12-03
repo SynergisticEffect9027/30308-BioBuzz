@@ -39,7 +39,7 @@ public class pedroTelop extends OpMode {
 
         drive.drive(foward,strafe,rotate);
 
-        if(gamepad2.dpad_down){
+        if(gamepad2.right_trigger > .2){
             Scheduler.reset();
             top.reset();
         }
@@ -47,14 +47,38 @@ public class pedroTelop extends OpMode {
             if (gamepad2.x) {
                 top.test(RPM, 1).schedule();
             }
-            if (gamepad2.y) {
+            else if (gamepad2.y) {
                 top.test(RPM, 2).schedule();
             }
-            if (gamepad2.b) {
+            else if (gamepad2.b) {
                 top.test(RPM, 3).schedule();
             }
-            if (gamepad2.a) {
+            else if (gamepad2.a) {
                 top.test(RPM, 4).schedule();
+            }
+            else {
+                if (gamepad2.left_stick_y > .2 || gamepad2.left_stick_y < -.2){
+                    top.Intake(-gamepad2.left_stick_y);
+                }
+                else {
+                    if (gamepad2.right_stick_y > .2) {
+                        top.startShooterR();
+                        top.stopPass();
+                        top.stopIntake();
+                    } else if (gamepad2.left_bumper) {
+                        top.startPassR();
+                        top.stopLaunch();
+                        top.stopIntake();
+                    } else if (gamepad2.left_trigger > .2) {
+                        top.startPass();
+                        top.stopLaunch();
+                        top.stopIntake();
+                    } else {
+                        top.stopPass();
+                        top.stopLaunch();
+                        top.stopIntake();
+                    }
+                }
             }
         }
         Scheduler.execute();

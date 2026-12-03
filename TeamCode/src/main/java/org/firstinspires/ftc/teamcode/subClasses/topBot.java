@@ -55,6 +55,10 @@ public class topBot {
     public void startIntake(){
         intakeMotor.setPower(.75);
     }
+    public void Intake(double x){
+        intakeMotor.setPower(x);
+        passMotor.setPower(x);
+    }
     public void stopIntake(){
         intakeMotor.setPower(0);
     }
@@ -64,10 +68,13 @@ public class topBot {
     }
     public void startShooterR(){
         lancherMotor.setPower(-.5);
-        intakeServo.setPower(-1);
+//        intakeServo.setPower(-1);
     }
     public void startPass(){
         passMotor.setPower(1);
+    }
+    public void startPassR(){
+        passMotor.setPower(-1);
     }
     public void stopPass(){
         passMotor.setPower(0);
@@ -78,85 +85,18 @@ public class topBot {
          lancherMotor.setVelocity(1000);
     }
     );
-    public Command launch(boolean motor){
-        // untested
-        time.reset();
-        while (time.seconds() < 6){
-            startLaunch();
-            if (time.seconds() > 3){
-                startPass();
-            }
-            if (time.seconds() > 5){
-                stopLaunch();
-                stopPass();
-            }
-        }
-        return null;
-    }
-    public Command launch(int servo){
-        // untested
-        time.reset();
-        while (time.seconds() < 6){
-            startLaunch();
-            if (time.seconds() > 3){
-                startServo();
-            }
-            if (time.seconds() > 5){
-                stopLaunch();
-                stopServo();
-            }
-        }
-        return null;
-    }
-    public Command launch(double servoMotor){
-        // untested
-        time.reset();
-        while (time.seconds() < 3){
-            startLaunch();
-            if (time.seconds() > 2){
-                startPassServo();
-            }
-            if (time.seconds() > 2.25){
-                stopLaunch();
-                stopPassServo();
-            }
-            if (time.seconds() > 2.6){
-                startPassServo();
-            }
-            if (time.seconds() > 2.8){
-                stopLaunch();
-                stopPassServo();
-            }
-        }
-        return null;
-    }
     public void startServo() {intakeServo.setPower(1);}
     public void stopServo() {intakeServo.setPower(0);}
-    public void startPassServo(){
-        startPass();
-        startServo();
-    }
-    public void stopPassServo(){
-        stopPass();
-        stopServo();
-    }
     public double getVe(){
         return lancherMotor.getVelocity();
     }
-
     public Command pass(double x){
        return Command.build()
                .setStart(() -> {
                   passMotor.setPower(x);
+                  intakeServo.setPower(x);
                })
                .setDone(() -> true);
-    }
-    public Command intake(double x){
-        return Command.build()
-                .setStart(() -> {
-                    intakeMotor.setPower(x);
-                })
-                .setDone(() -> true);
     }
     public Command shooter(double x){
         return Command.build()
@@ -169,7 +109,7 @@ public class topBot {
         return sequential(
                 waitUntil(()-> lancherMotor.getVelocity() > velocity *.9),
                 pass(1),
-                waitUntil(()-> lancherMotor.getVelocity() < velocity * .9),
+                waitUntil(()-> lancherMotor.getVelocity() < velocity * .8),
                 pass(0)
         );
     }
@@ -188,5 +128,6 @@ public class topBot {
         stopPass();
         stopLaunch();
         stopIntake();
+        stopServo();
     }
 }
