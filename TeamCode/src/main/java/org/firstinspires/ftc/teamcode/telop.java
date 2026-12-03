@@ -51,7 +51,7 @@ public class telop extends OpMode {
         else {
             if (gamepad2.right_trigger_pressed && gamepad2.right_stick_y > .1){
                 top.startLaunch();
-                top.startServo();
+//                top.startServo();
                 top.startPass();
             }
             else {
@@ -60,50 +60,28 @@ public class telop extends OpMode {
                 }
                 else{
                     if(gamepad2.right_bumper && gamepad2.right_stick_y >.1){
-                        top.startServo();
+//                        top.startServo();
                         top.startLaunch();
                         top.stopPass();
                     }
                     else if (gamepad2.right_stick_y > .1) { //start launch
                         top.startLaunch();
-                        top.stopServo();
+//                        top.stopServo();
                         top.stopPass();
                     }
                     else if (gamepad2.right_bumper) { //start servo
-                        top.stopServo();
+//                        top.stopServo();
                         top.stopLaunch();
                         top.startPass();
                     }
                     else{
                         top.stopLaunch();
-                        top.stopServo();
+//                        top.stopServo();
                         top.stopPass();
                     }
                 }
-
             }
         }
-        if (gamepad2.dpad_up){
-            top.launch(true); //just pass
-        }
-        if (gamepad2.dpad_down){
-            top.launch(1); //just servo
-        }
-        if (gamepad2.dpad_right){
-            top.launch(0.5); //servo and motor
-        }
-        /*
-        a: shooter
-        x: intake & pass
-        y: servo
-        b: pass
-        right trigger: reverse shooter
-        left trigger: reverse intake
-        don't use? :
-            up: launch intake
-            down: launch sevo
-            right: launch pass and motor
-         */
         telemetry.addData("velocity",top.getVe());
         telemetry.update();
     }

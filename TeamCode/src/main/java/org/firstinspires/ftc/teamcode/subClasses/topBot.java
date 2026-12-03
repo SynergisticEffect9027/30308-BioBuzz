@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.subClasses;
 
+import static com.pedropathing.ivy.commands.Commands.*;
+
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.behaviors.BlockedBehavior;
 import com.qualcomm.robotcore.hardware.CRServo;
@@ -9,6 +11,11 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.util.ElapsedTime;
+
+import static com.pedropathing.ivy.groups.Groups.loop;
+import static com.pedropathing.ivy.groups.Groups.parallel;
+import static com.pedropathing.ivy.groups.Groups.repeat;
+import static com.pedropathing.ivy.groups.Groups.sequential;
 
 import java.util.Queue;
 
@@ -48,6 +55,10 @@ public class topBot {
     public void startIntake(){
         intakeMotor.setPower(.75);
     }
+    public void Intake(double x){
+        intakeMotor.setPower(x);
+        passMotor.setPower(x);
+    }
     public void stopIntake(){
         intakeMotor.setPower(0);
     }
@@ -57,10 +68,13 @@ public class topBot {
     }
     public void startShooterR(){
         lancherMotor.setPower(-.5);
-        intakeServo.setPower(-1);
+//        intakeServo.setPower(-1);
     }
     public void startPass(){
         passMotor.setPower(1);
+    }
+    public void startPassR(){
+        passMotor.setPower(-1);
     }
     public void stopPass(){
         passMotor.setPower(0);
@@ -71,69 +85,49 @@ public class topBot {
          lancherMotor.setVelocity(1000);
     }
     );
-    public Command launch(boolean motor){
-        // untested
-        time.reset();
-        while (time.seconds() < 6){
-            startLaunch();
-            if (time.seconds() > 3){
-                startPass();
-            }
-            if (time.seconds() > 5){
-                stopLaunch();
-                stopPass();
-            }
-        }
-        return null;
-    }
-    public Command launch(int servo){
-        // untested
-        time.reset();
-        while (time.seconds() < 6){
-            startLaunch();
-            if (time.seconds() > 3){
-                startServo();
-            }
-            if (time.seconds() > 5){
-                stopLaunch();
-                stopServo();
-            }
-        }
-        return null;
-    }
-    public Command launch(double servoMotor){
-        // untested
-        time.reset();
-        while (time.seconds() < 3){
-            startLaunch();
-            if (time.seconds() > 2){
-                startPassServo();
-            }
-            if (time.seconds() > 2.25){
-                stopLaunch();
-                stopPassServo();
-            }
-            if (time.seconds() > 2.6){
-                startPassServo();
-            }
-            if (time.seconds() > 2.8){
-                stopLaunch();
-                stopPassServo();
-            }
-        }
-        return null;
-    }
     public void startServo() {intakeServo.setPower(1);}
     public void stopServo() {intakeServo.setPower(0);}
-    public void startPassServo(){
-        startPass();
-        startServo();
-    }
-    public void stopPassServo(){
-        stopPass();
-        stopServo();
-    }
     public double getVe(){
         return lancherMotor.getVelocity();
+    }
+    public Command pass(double x){
+       return Command.build()
+               .setStart(() -> {
+                  passMotor.setPower(x);
+                  intakeServo.setPower(x);
+               })
+               .setDone(() -> true);
+    }
+    public Command shooter(double x){
+        return Command.build()
+                .setStart(() -> {
+                    lancherMotor.setVelocity(x);
+                })
+                .setDone(() -> true);
+    }
+    public Command loop(double velocity){
+        return sequential(
+                waitUntil(()-> lancherMotor.getVelocity() > velocity *.9),
+                pass(1),
+                waitUntil(()-> lancherMotor.getVelocity() < velocity * .8),
+                pass(0)
+        );
+    }
+    public static double velocityCalc(int rpm){
+        double ticksPerRev = 28;
+        return rpm * ticksPerRev / 60;
+    }
+    public Command test(int velocity, int amount){
+        return sequential(
+                shooter(topBot.velocityCalc(velocity)),
+                repeat(loop(topBot.velocityCalc(velocity)), amount),
+                shooter(0)
+        );
+    }
+    public void reset(){
+        stopPass();
+        stopLaunch();
+        stopIntake();
+        stopServo();
     }
 }
