@@ -12,7 +12,7 @@ import static com.pedropathing.ivy.Scheduler.isScheduled;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import com.pedropathing.ivy.Scheduler;
 
-@TeleOp(name="telop")
+@TeleOp(name="telo0p")
 public class pedroTelop extends OpMode {
     double foward, strafe, rotate;
     Webcam cam = new Webcam();
@@ -61,11 +61,11 @@ public class pedroTelop extends OpMode {
                     top.Intake(-gamepad2.left_stick_y);
                 }
                 else {
-                    if (gamepad2.right_stick_y > .2) {
+                    while (gamepad2.right_stick_y > .2) {
                         top.startShooterR();
                         top.stopPass();
                         top.stopIntake();
-                    } else if (gamepad2.left_bumper) {
+                    } if (gamepad2.left_bumper) {
                         top.startPassR();
                         top.stopLaunch();
                         top.stopIntake();
@@ -75,7 +75,7 @@ public class pedroTelop extends OpMode {
                         top.stopIntake();
                     } else {
                         top.stopPass();
-                        top.stopLaunch();
+//                        top.stopLaunch();
                         top.stopIntake();
                     }
                 }

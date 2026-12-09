@@ -13,9 +13,9 @@ public class driveTrain {
         frontRightDrive = hwMap.get(DcMotor.class, "frontRightDrive");
         backRightDrive = hwMap.get(DcMotor.class, "backRightDrive");
 
-        backLeftDrive.setDirection(DcMotor.Direction.FORWARD);
+        backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
         frontLeftDrive.setDirection(DcMotor.Direction.FORWARD);
-        backRightDrive.setDirection(DcMotor.Direction.REVERSE);
+        backRightDrive.setDirection(DcMotor.Direction.FORWARD);
         frontRightDrive.setDirection(DcMotor.Direction.REVERSE);
     }
 
