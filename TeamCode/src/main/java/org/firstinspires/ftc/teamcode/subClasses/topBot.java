@@ -17,31 +17,44 @@ import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.repeat;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
+
 import java.util.Queue;
 
 public class topBot {
 
     private ElapsedTime time = new ElapsedTime();
-    public DcMotor  intakeMotor;
-    public DcMotor  passMotor;
+    public DcMotorEx  intakeMotor;
+    public DcMotorEx  passMotor;
     public DcMotorEx lancherMotor;
     public CRServo intakeServo;
-    public void init(HardwareMap hwMap) {
+
+    private Telemetry telemetry;
+    public void init(HardwareMap hwMap, Telemetry telemetry) {
+        this.telemetry = telemetry;
 
         lancherMotor = hwMap.get(DcMotorEx.class, "launcher");
-        intakeMotor = hwMap.get(DcMotor.class, "intake");
+        intakeMotor = hwMap.get(DcMotorEx.class, "intake");
         intakeServo = hwMap.get(CRServo.class, "passServo");
-        passMotor = hwMap.get(DcMotor.class, "pass");
+        passMotor = hwMap.get(DcMotorEx.class, "pass");
 
         lancherMotor.setDirection(DcMotorEx.Direction.REVERSE);
-        intakeMotor.setDirection(DcMotor.Direction.FORWARD);
+        intakeMotor.setDirection(DcMotorEx.Direction.FORWARD);
         intakeServo.setDirection(DcMotor.Direction.REVERSE);
-        passMotor.setDirection(DcMotor.Direction.FORWARD);
+        passMotor.setDirection(DcMotorEx.Direction.FORWARD);
 
         lancherMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
         PIDFCoefficients flywheel = new PIDFCoefficients(37 , 0 , 0 ,24);
         lancherMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, flywheel);
+    }
+
+    public void display(){
+        telemetry.addData("intake current draw", intakeMotor.getCurrent(CurrentUnit.AMPS));
+        telemetry.addData("pass current draw", passMotor.getCurrent(CurrentUnit.AMPS));
+        telemetry.addData("shooter current draw", lancherMotor.getCurrent(CurrentUnit.AMPS));
+        telemetry.addData("shooter velocity", lancherMotor.getVelocity());
     }
     public void startLaunch(){
         double targetRPM = 4000; //shooter

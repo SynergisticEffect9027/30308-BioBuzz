@@ -12,7 +12,7 @@ import static com.pedropathing.ivy.Scheduler.isScheduled;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import com.pedropathing.ivy.Scheduler;
 
-@TeleOp(name="telo0p")
+@TeleOp(name="pedroTelop")
 public class pedroTelop extends OpMode {
     double foward, strafe, rotate;
     Webcam cam = new Webcam();
@@ -20,17 +20,24 @@ public class pedroTelop extends OpMode {
     topBot top = new topBot();
     private ElapsedTime time = new ElapsedTime();
     int RPM = 6000;
+    int data = 0;
     @Override
     public void init(){
         Scheduler.reset();
         drive.init(hardwareMap);
-        top.init(hardwareMap);
+        top.init(hardwareMap, telemetry);
         cam.init(hardwareMap, telemetry);
     }
     @Override
     public void loop() {
         cam.update();
         cam.display();
+        if (gamepad2.dpadUpWasReleased() || gamepad1.dpadUpWasReleased()){
+            data++;
+        }
+        if(data % 2 == 1){
+            top.display();
+        }
         telemetry.update();
 
         foward = -gamepad1.left_stick_y;  // Note: pushing stick forward gives negative value
