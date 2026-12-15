@@ -21,7 +21,7 @@ public class telop extends OpMode {
     @Override
     public void init(){
         drive.init(hardwareMap);
-        top.init(hardwareMap);
+        top.init(hardwareMap, telemetry );
         cam.init(hardwareMap, telemetry);
     }
     @Override

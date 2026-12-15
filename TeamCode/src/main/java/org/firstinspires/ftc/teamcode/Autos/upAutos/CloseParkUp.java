@@ -36,7 +36,7 @@ public class CloseParkUp extends OpMode {
 
     private Command autoRoutine() {
         return sequential(
-                follow(follower, Park())
+//                follow(follower, Park())
         );
     }
 
@@ -44,7 +44,7 @@ public class CloseParkUp extends OpMode {
     public void init() {
         Scheduler.reset();
         follower = Constants.create(hardwareMap);
-        top.init(hardwareMap);
+        top.init(hardwareMap, telemetry);
         follower.setPose(startPose);
         follower.update();
     }

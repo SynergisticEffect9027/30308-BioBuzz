@@ -59,7 +59,7 @@ public class launchParkDownB extends OpMode {
     public void init() {
         Scheduler.reset();
         follower = Constants.create(hardwareMap);
-        top.init(hardwareMap);
+        top.init(hardwareMap, telemetry);
         cam.init(hardwareMap, telemetry);
         follower.setPose(startPose);
         follower.update();

@@ -45,7 +45,7 @@ public class ParkUp extends OpMode {
     public void init() {
         Scheduler.reset();
         follower = Constants.create(hardwareMap);
-        top.init(hardwareMap);
+        top.init(hardwareMap, telemetry);
         follower.setPose(startPose);
         follower.update();
     }

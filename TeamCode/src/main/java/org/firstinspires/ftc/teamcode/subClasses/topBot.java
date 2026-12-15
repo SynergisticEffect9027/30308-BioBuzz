@@ -39,9 +39,9 @@ public class topBot {
         intakeServo = hwMap.get(CRServo.class, "passServo");
         passMotor = hwMap.get(DcMotorEx.class, "pass");
 
-        lancherMotor.setDirection(DcMotorEx.Direction.REVERSE);
-        intakeMotor.setDirection(DcMotorEx.Direction.FORWARD);
-        intakeServo.setDirection(DcMotor.Direction.REVERSE);
+        lancherMotor.setDirection(DcMotorEx.Direction.FORWARD);
+        intakeMotor.setDirection(DcMotorEx.Direction.REVERSE);
+        intakeServo.setDirection(DcMotor.Direction.FORWARD);
         passMotor.setDirection(DcMotorEx.Direction.FORWARD);
 
         lancherMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -57,7 +57,7 @@ public class topBot {
         telemetry.addData("shooter velocity", lancherMotor.getVelocity());
     }
     public void startLaunch(){
-        double targetRPM = 4000; //shooter
+        double targetRPM = 3500; //shooter
         double ticksPerRev = 28;
         double launch = targetRPM * ticksPerRev / 60;
         lancherMotor.setVelocity(launch);
@@ -84,10 +84,10 @@ public class topBot {
 //        intakeServo.setPower(-1);
     }
     public void startPass(){
-        passMotor.setPower(1);
+        passMotor.setPower(.7);
     }
     public void startPassR(){
-        passMotor.setPower(-1);
+        passMotor.setPower(-.5);
     }
     public void stopPass(){
         passMotor.setPower(0);
@@ -107,9 +107,17 @@ public class topBot {
        return Command.build()
                .setStart(() -> {
                   passMotor.setPower(x);
-                  intakeServo.setPower(x);
+                  intakeServo.setPower(1);
                })
                .setDone(() -> true);
+    }
+    public Command pass(String x){
+        return Command.build()
+                .setStart(() -> {
+                    passMotor.setPower(0);
+                    intakeServo.setPower(0);
+                })
+                .setDone(() -> true);
     }
     public Command shooter(double x){
         return Command.build()
@@ -121,9 +129,9 @@ public class topBot {
     public Command loop(double velocity){
         return sequential(
                 waitUntil(()-> lancherMotor.getVelocity() > velocity *.9),
-                pass(1),
-                waitUntil(()-> lancherMotor.getVelocity() < velocity * .8),
-                pass(0)
+                pass(.4),
+                waitUntil(()-> lancherMotor.getVelocity() < velocity * .85),
+                pass("s")
         );
     }
     public static double velocityCalc(int rpm){
