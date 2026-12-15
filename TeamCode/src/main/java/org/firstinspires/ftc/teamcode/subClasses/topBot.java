@@ -87,7 +87,7 @@ public class topBot {
         passMotor.setPower(.7);
     }
     public void startPassR(){
-        passMotor.setPower(-.5);
+        passMotor.setPower(-.4);
     }
     public void stopPass(){
         passMotor.setPower(0);

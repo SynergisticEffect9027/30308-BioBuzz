@@ -21,7 +21,7 @@ public class pedroTelop extends OpMode {
     driveTrain drive = new driveTrain();
     topBot top = new topBot();
     private ElapsedTime time = new ElapsedTime();
-    int RPM = 3900;
+    int RPM = 3700;
     int data = 0;
 
     private Follower follower;
