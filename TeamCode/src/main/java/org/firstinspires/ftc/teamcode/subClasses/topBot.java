@@ -57,10 +57,13 @@ public class topBot {
         telemetry.addData("shooter velocity", lancherMotor.getVelocity());
     }
     public void startLaunch(){
-        double targetRPM = 3500; //shooter
+        double targetRPM = 2450; //shooter
         double ticksPerRev = 28;
         double launch = targetRPM * ticksPerRev / 60;
         lancherMotor.setVelocity(launch);
+    }
+    public void startLaunch(double x){
+        lancherMotor.setPower(x);
     }
     public void stopLaunch(){
         lancherMotor.setVelocity(0.0);
@@ -85,6 +88,9 @@ public class topBot {
     }
     public void startPass(){
         passMotor.setPower(.7);
+    }
+    public void startPass(double x){
+        passMotor.setPower(x);
     }
     public void startPassR(){
         passMotor.setPower(-.4);

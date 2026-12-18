@@ -36,7 +36,7 @@ public class CloseParkUp extends OpMode {
 
     private Command autoRoutine() {
         return sequential(
-//                follow(follower, Park())
+                follow(follower, Park())
         );
     }
 

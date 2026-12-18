@@ -28,6 +28,8 @@ public class telop extends OpMode {
     public void loop(){
         cam.update();
         cam.display();
+        top.display();
+        telemetry.addData("velocity",top.getVe());
         telemetry.update();
 
         foward = -gamepad1.left_stick_y;  // Note: pushing stick forward gives negative value
@@ -51,38 +53,47 @@ public class telop extends OpMode {
         else {
             if (gamepad2.right_trigger_pressed && gamepad2.right_stick_y > .1){
                 top.startLaunch();
-//                top.startServo();
-                top.startPass();
+                top.startServo();
+                top.startPass(.4);
+            }
+            else if (gamepad2.right_bumper && gamepad2.right_stick_y > .1){
+                top.startLaunch();
+                top.startServo();
+                top.stopPass();
             }
             else {
                 if (gamepad2.x){
                     top.startPass();
+                    top.startLaunch(-.2);
                 }
                 else{
                     if(gamepad2.right_bumper && gamepad2.right_stick_y >.1){
-//                        top.startServo();
+                        top.startServo();
                         top.startLaunch();
                         top.stopPass();
                     }
                     else if (gamepad2.right_stick_y > .1) { //start launch
                         top.startLaunch();
-//                        top.stopServo();
+                        top.stopServo();
                         top.stopPass();
                     }
                     else if (gamepad2.right_bumper) { //start servo
-//                        top.stopServo();
+                        top.stopServo();
                         top.stopLaunch();
                         top.startPass();
                     }
+                    else if (gamepad2.b){
+                        top.startPass(-.4);
+                        top.stopServo();
+                        top.stopLaunch();
+                    }
                     else{
                         top.stopLaunch();
-//                        top.stopServo();
+                        top.stopServo();
                         top.stopPass();
                     }
                 }
             }
         }
-        telemetry.addData("velocity",top.getVe());
-        telemetry.update();
     }
 }
