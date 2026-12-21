@@ -47,6 +47,7 @@ public class LaunchGardenParkUp extends OpMode {
     private Command autoRoutine() {
         return sequential(
                 launchYay,  // untested
+                //launch //maybe??? tries some code from tele-op
                 // Add mechanism commands here.
                 moveAndIntake
                 //follow(follower, parkFromGarden())
@@ -82,8 +83,8 @@ public class LaunchGardenParkUp extends OpMode {
     }
 
     Command launchYay = Command.build()
+            .setStart(() -> { time.reset();})
             .setExecute(() -> {
-                time.reset();
                 while (time.seconds() < 6){
                     top.startLaunch();
                     if (time.seconds() > 3){
@@ -92,18 +93,24 @@ public class LaunchGardenParkUp extends OpMode {
                 }
             })
             .setDone(() -> time.seconds() > 6)
-            .setEnd(endCondition -> {top.stopServo(); top.stopLaunch(); time.reset();})
-            .requiring(top.passMotor);
+            .setEnd(endCondition -> {top.stopServo(); top.stopLaunch(); time.reset();});
+
+    Command launch = Command.build()
+            .setStart(() -> { time.reset();})
+            .setExecute(() -> {
+                        top.startLaunch();
+                        top.startServo();
+                        top.startPass(.4);})
+            .setDone(() -> time.seconds() > 6)
+            .setEnd(endCondition -> {top.stopServo(); top.stopLaunch(); top.stopPass();});
 
     Command intake = Command.build()
             .setExecute(() -> {
 
                 time.reset();
                 top.startIntake();
-                while (time.seconds() < 6){
-                }
             })
-            .setDone(() -> time.seconds() > 6)
+            .setDone(() -> follower.pose().equals(garden)) //should stop when robot gets to garden?
             .setEnd(endCondition -> top.stopIntake());
 
     Command moveAndIntake = parallel( //DOES NOT WORK

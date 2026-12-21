@@ -57,7 +57,7 @@ public class topBot {
         telemetry.addData("shooter velocity", lancherMotor.getVelocity());
     }
     public void startLaunch(){
-        double targetRPM = 2450; //shooter
+        double targetRPM = 2200; //shooter
         double ticksPerRev = 28;
         double launch = targetRPM * ticksPerRev / 60;
         lancherMotor.setVelocity(launch);
@@ -130,14 +130,14 @@ public class topBot {
                 .setStart(() -> {
                     lancherMotor.setVelocity(x);
                 })
-                .setDone(() -> true);
+                .setDone(() -> true); //could we make it return true once at velocity?
     }
     public Command loop(double velocity){
         return sequential(
                 waitUntil(()-> lancherMotor.getVelocity() > velocity *.9),
-                pass(.4),
+                pass(.4), //gives power to passMotor once velocity is high enough
                 waitUntil(()-> lancherMotor.getVelocity() < velocity * .85),
-                pass("s")
+                pass("s") //removes power from passMotor once velocity is low enough
         );
     }
     public static double velocityCalc(int rpm){

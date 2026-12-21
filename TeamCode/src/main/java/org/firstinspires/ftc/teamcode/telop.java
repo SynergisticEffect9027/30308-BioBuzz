@@ -26,9 +26,9 @@ public class telop extends OpMode {
     }
     @Override
     public void loop(){
-        cam.update();
-        cam.display();
-        top.display();
+//        cam.update();
+//        cam.display();
+//        top.display();
         telemetry.addData("velocity",top.getVe());
         telemetry.update();
 
@@ -38,8 +38,8 @@ public class telop extends OpMode {
 
         drive.drive(foward,strafe,rotate);
 
-        if (gamepad2.left_trigger_pressed){
-            top.startIntakeR(); //servo and motor
+        if (gamepad2.left_trigger_pressed){ //Reverse power to intake
+            top.startIntakeR();
         }
         else if (gamepad2.x){ //start intake
             top.startIntake();
@@ -47,8 +47,8 @@ public class telop extends OpMode {
         else{ //stop intake
             top.stopIntake();
         }
-        if (gamepad2.a){
-            top.startShooterR(); //servo and motor
+        if (gamepad2.a){ //reverse launcher motor
+            top.startShooterR();
         }
         else {
             if (gamepad2.right_trigger_pressed && gamepad2.right_stick_y > .1){
@@ -77,7 +77,7 @@ public class telop extends OpMode {
                         top.stopServo();
                         top.stopPass();
                     }
-                    else if (gamepad2.right_bumper) { //start servo
+                    else if (gamepad2.right_bumper) { //start passthrough
                         top.stopServo();
                         top.stopLaunch();
                         top.startPass();
